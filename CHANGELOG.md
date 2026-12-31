@@ -1,6 +1,10 @@
-## 1.0.12 (31 December 2026)
+## 1.0.13 (31 December 2026)
 
 - Fix a render crash in the last-modified filter when a page quotes `{{< include >}}` with no path, as this repo's own changelog does.
+
+## 1.0.12 (31 December 2026)
+
+- Update the Excalidraw converter's `jsdom` from 24 to 29.1.1. This removes the vulnerable `ws` and `form-data` from its dependencies and brings `parse5` to 8.1.1. The converter needs Node.js 20.19 or later on Node 20, 22.13 or later on Node 22, or Node 24 or later.
 
 ## 1.0.11 (24 November 2026)
 
