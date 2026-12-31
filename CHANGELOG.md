@@ -1,3 +1,7 @@
+## 1.0.12 (31 December 2026)
+
+- Fix a render crash in the last-modified filter when a page quotes `{{< include >}}` with no path, as this repo's own changelog does.
+
 ## 1.0.11 (24 November 2026)
 
 - When `repo` is set, pages now include "View source" and "Report an issue" links beneath the table of contents (Quarto `repo-actions`). Configure with `inspect-docs.repo-actions` (or `false` to disable) and `inspect-docs.branch` (default `main`). `repo-subdir` is detected from git, and links for symlinked sources (e.g. `CHANGELOG.md`) point at the real file.
