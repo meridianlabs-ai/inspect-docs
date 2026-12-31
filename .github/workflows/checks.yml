@@ -1,0 +1,70 @@
+# Builds this repo's docs site with the extension and converts the sample
+# Excalidraw diagrams in .github/excalidraw on each supported Node line. A
+# failed conversion only logs a warning in a Quarto render, which still exits
+# 0, so both jobs check for it themselves.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The last-modified filter skips shallow clones.
+          fetch-depth: 0
+
+      - uses: meridianlabs-ai/actions/setup-uv@6c218ba4f92f9ffd78a32e64aebf6dc2a6854d15 # main
+        with:
+          python-version: "3.12"
+          actions-cache: none
+
+      # The doc packages from docs/index.qmd. This repo has no lock file, so
+      # uv resolves them at install time, with the 7-day cooldown.
+      - name: Render docs
+        shell: bash
+        env:
+          UV_EXCLUDE_NEWER: 7 days
+        run: |
+          uv run --no-project \
+            --with jupyter --with panflute --with markdown --with "griffe>=2" \
+            --with pyyaml --with rich --with "quarto-cli>=1.7" \
+            quarto render docs 2>&1 | tee render.log
+          if grep -q "excalidraw: " render.log; then
+            echo "::error::The Excalidraw filter logged a failed conversion."
+            exit 1
+          fi
+
+  excalidraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # 20.19 is the oldest Node that jsdom 29 supports.
+        node: ["20.19", "22"]
+    name: excalidraw (Node ${{ matrix.node }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      - name: Install the converter's locked packages
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix _extensions/meridianlabs-ai/inspect-docs/resources/excalidraw
+
+      - name: Convert the sample diagrams
+        run: python3 .github/excalidraw/check.py _extensions/meridianlabs-ai/inspect-docs/resources/excalidraw/excalidraw-to-svg.mjs

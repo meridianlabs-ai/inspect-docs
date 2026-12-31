@@ -1,0 +1,190 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "pen",
+      "type": "freedraw",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 60,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1013,
+      "version": 1,
+      "versionNonce": 7091,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          30,
+          45
+        ],
+        [
+          40,
+          0
+        ],
+        [
+          50,
+          15
+        ],
+        [
+          60,
+          30
+        ],
+        [
+          70,
+          45
+        ],
+        [
+          80,
+          0
+        ],
+        [
+          90,
+          15
+        ],
+        [
+          100,
+          30
+        ],
+        [
+          110,
+          45
+        ],
+        [
+          120,
+          0
+        ],
+        [
+          130,
+          15
+        ],
+        [
+          140,
+          30
+        ],
+        [
+          150,
+          45
+        ],
+        [
+          160,
+          0
+        ],
+        [
+          170,
+          15
+        ],
+        [
+          180,
+          30
+        ],
+        [
+          190,
+          45
+        ],
+        [
+          200,
+          0
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true
+    },
+    {
+      "id": "frame-box",
+      "type": "rectangle",
+      "x": -20,
+      "y": -20,
+      "width": 240,
+      "height": 100,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "dotted",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1014,
+      "version": 1,
+      "versionNonce": 7098,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "unicode",
+      "type": "text",
+      "x": 0,
+      "y": 100,
+      "width": 192.0,
+      "height": 25.0,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1015,
+      "version": 1,
+      "versionNonce": 7105,
+      "isDeleted": false,
+      "boundElements": [],
+      "updated": 1700000000000,
+      "link": null,
+      "locked": false,
+      "text": "Unicode: é ü — ✓",
+      "originalText": "Unicode: é ü — ✓",
+      "fontSize": 20,
+      "fontFamily": 1,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
