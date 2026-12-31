@@ -71,6 +71,10 @@ local function collect_sources(path, project_dir, seen, out)
   end
   local text = f:read("a")
   f:close()
+  -- nil for a directory, e.g. a bare `{{< include >}}` quoted in prose
+  if text == nil then
+    return
+  end
   seen[real] = true
   table.insert(out, real)
   local dir = pandoc.path.directory(path)
