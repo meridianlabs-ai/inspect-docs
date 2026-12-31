@@ -1,6 +1,6 @@
 ## 1.0.12 (31 December 2026)
 
-- Update the Excalidraw converter's `jsdom` from 24 to 31.3.0. This drops the vulnerable `ws` and `form-data` from its dependencies and brings `parse5` to 8.1.1. The converter now needs Node.js 22.22.2 or later (or 24.15.0 or later).
+- Update the Excalidraw converter's `jsdom` from 24 to 29.1.1. This removes the vulnerable `ws` and `form-data` from its dependencies and brings `parse5` to 8.1.1. The converter needs Node.js 20.19 or later, or 22.13 or later on Node 22.
 
 ## 1.0.11 (24 November 2026)
 
