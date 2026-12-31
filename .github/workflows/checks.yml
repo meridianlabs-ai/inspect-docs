@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 20.19 is the oldest Node that jsdom 29 supports.
+        # jsdom 29 needs Node 20.19 or later. jsdom 31 crashes on Node 20.
         node: ["20.19", "22"]
     name: excalidraw (Node ${{ matrix.node }})
     steps:
