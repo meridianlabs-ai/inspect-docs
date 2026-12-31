@@ -1,3 +1,7 @@
+## 1.0.12 (31 December 2026)
+
+- Update the Excalidraw converter's `jsdom` from 24 to 31.3.0. This drops the vulnerable `ws` and `form-data` from its dependencies and brings `parse5` to 8.1.1. The converter now needs Node.js 22.22.2 or later (or 24.15.0 or later).
+
 ## 1.0.11 (24 November 2026)
 
 - When `repo` is set, pages now include "View source" and "Report an issue" links beneath the table of contents (Quarto `repo-actions`). Configure with `inspect-docs.repo-actions` (or `false` to disable) and `inspect-docs.branch` (default `main`). `repo-subdir` is detected from git, and links for symlinked sources (e.g. `CHANGELOG.md`) point at the real file.
